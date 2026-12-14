@@ -1,6 +1,6 @@
 // Physics-informed trajectory prediction (SIMPLIFIED, classical least squares).
 // Altitude follows y'' = -G. Physics fit: only y0 and v0 are unknown. Data-only fit: a free cubic.
-// Not a quantum circuit. See the plan's QPINN section for the unbuilt quantum version.
+
 (function (root) {
   const G = 6; // normalised gravity; flight time is 1
   const rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
