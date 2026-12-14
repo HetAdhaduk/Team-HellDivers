@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantum Shield</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="scene"></div>
+<div id="title" class="float"></div>
+<div id="guide" class="float"><svg id="bot" viewBox="0 0 64 64" aria-hidden="true"><line x1="32" y1="12" x2="32" y2="4"/><circle cx="32" cy="4" r="3" fill="#ff4f8b"/><rect x="8" y="12" width="48" height="42" rx="16" fill="#38e1ff"/><rect x="15" y="22" width="34" height="20" rx="9" fill="#17113a"/><circle cx="25" cy="31" r="4" fill="#ffe14a"/><circle cx="39" cy="31" r="4" fill="#ffe14a"/><path d="M26 48h12" fill="none"/></svg><p id="msg" class="card"></p></div>
+<div id="side" class="float card">
+  <div id="ident"><div class="idh">LIVE THREAT ID</div><div class="idn">NO CONTACT</div></div>
+  <div class="tag">THREAT SCANNER</div>
+  <div id="scope"><canvas id="radar" width="300" height="300"></canvas></div>
+  <small>Across: heat signature · Up: manoeuvre score (invented)</small>
+</div>
+<div id="sites" class="float card">
+  <div class="tag">DEFENCE PADS <small>fictional</small></div>
+  <table id="siteTable"><tbody id="siteRows"></tbody></table>
+  <small id="siteNote"></small>
+</div>
+<div id="tel" class="float card">
+  <div class="tag">TELEMETRY <small>simulated 3-qubit physics model</small></div>
+  <canvas id="telCanvas" width="260" height="150"></canvas>
+  <div class="telrow"><button id="telPhys">Model: Quantum</button><button id="telNext">Track next</button></div>
+  <small id="telNote"></small>
+</div>
+<div id="bar" class="float card">
+  <div id="shields">
+    <button data-m="linear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L20 4"/></svg>LINE<small>100</small></button>
+    <button data-m="rbf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18C8 18 8 6 12 6S16 18 21 18"/></svg>CURVE<small>400</small></button>
+    <button data-m="vqc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 .1 0M3 12c4 4 14 4 18 0M12 3c-5 5-5 13 0 18"/></svg>QUANTUM<small>800</small></button>
+  </div>
+  <div id="depthBox"><label>Depth <b id="dv">4</b><input id="depth" type="range" min="1" max="5" value="4" aria-label="Circuit depth"></label><canvas id="spark" width="110" height="32"></canvas><small id="sparkLbl">cost</small></div>
+  <button id="next">Start</button>
+</div>
+<div id="tools" class="float">
+  <button id="mute">Sound: on</button>
+  <button id="skyBtn" aria-pressed="false" title="Sky view (V): whole globe, drag to orbit">Sky view</button>
+  <button id="lift">Why curves help</button>
+  <button id="debriefBtn">Debrief</button>
+</div>
+<div id="banner"></div>
+<div id="titleScreen">
+  <div class="ts-inner">
+    <p class="ts-kicker">A QUANTUM MACHINE-LEARNING ARCADE GAME</p>
+    <h1><span>QUANTUM</span><span>SHIELD</span></h1>
+    <p class="ts-sub">Missiles and decoys are heading for a fictional India. Read the radar, buy the cheapest shield that can handle the pattern, and survive the boss glider wave.</p>
+    <div class="ts-btns"><button id="tsPlay" autofocus>PLAY</button><button id="tsHow" aria-expanded="false" aria-controls="tsHowBox">HOW TO PLAY</button></div>
+    <div id="tsHowBox" class="card" hidden>
+      <ol>
+        <li><b>Scan.</b> Red dots are missiles, blue are decoys. Study the pattern.</li>
+        <li><b>Buy a shield.</b> Line 100, Curve 400, Quantum 400 + 100 per layer. Costs come off your score.</li>
+        <li><b>Defend.</b> F means fire, H means hold. Click a marker to override, but only a few times. Yellow rings are the model's doubts.</li>
+        <li><b>One life.</b> Six stages, then a boss. Press V for the sky view and H for the advisor.</li>
+      </ol>
+      <small>The quantum circuit is a simulation on your computer. The stripe stages are built to suit it: this is not a claim of quantum advantage.</small>
+    </div>
+    <p class="ts-best" id="tsBest"></p>
+    <p class="ts-keys">Enter to play</p>
+    <p class="ts-credit">Earth map: <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), resized. Sounds: Kenney (CC0).</p>
+  </div>
+</div>
+<button id="advBtn" class="float" aria-expanded="false" title="Advisor (H)">?<i id="advDot" hidden></i></button>
+<div id="advPanel" class="float card" hidden>
+  <div id="advLog"></div><div id="advChips"></div>
+  <form id="advForm"><input id="advText" type="text" placeholder="Ask about a term..." autocomplete="off"></form>
+  <label><input id="advPause" type="checkbox"> pause while I read</label>
+</div>
+<div id="credit" class="float">Earth map: <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), resized. Sounds: Kenney (CC0).</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="core.js"></script>
+<script src="stages.js"></script>
+<script src="variants.js"></script>
+<script src="content.js"></script>
+<script src="land.js"></script>
+<script src="india.js"></script>
+<script src="earth_image.js"></script>
+<script src="sounds.js"></script>
+<script src="physics.js"></script>
+<script src="scene.js"></script>
+<script src="ui.js"></script>
+<script src="debrief.js"></script>
+<script src="telemetry.js"></script>
+<script src="game.js"></script>
+<script src="advisor.js"></script>
+</body>
+</html>
