@@ -63,9 +63,6 @@ A panel above the scanner follows the missile closest to impact. It shows the cl
   - **Angles**: drag the trainable VQC angles and watch the decision boundary change
 - 🔊 Procedural sound, title screen and best-score tracking
 
-## Honest science note
-
-We do **not** claim quantum advantage. The stripe stages are hand-picked to suit the VQC against one fixed-width RBF SVM. The quantum-kernel tab uses a fixed, untrained feature map and does *not* beat the classical kernel on the tested patterns; it shows those numbers live. The SVMs are simplified (bias folded into the kernel), and the in-game "quantum physics" telemetry is a toy simulation.
 
 ## Run locally
 
